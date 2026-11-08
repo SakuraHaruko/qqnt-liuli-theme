@@ -263,6 +263,15 @@ export function buildLayoutControls(host) {
     const seen = loadSeen();
     const save = () => saveLayout(cfg);
 
+    /* 消息布局：原生 QQ 气泡 / 琉璃 TG 气泡。读 localStorage，重启 QQ 生效。 */
+    let nativeMessages = true;
+    try { nativeMessages = localStorage.getItem("liuli-native-messages") !== "0"; } catch (e) {}
+    host.appendChild(el("div", "liuli-panel__group", "消息布局"));
+    seg(host, "气泡与排列", [["native", "原生（QQ）"], ["tg", "琉璃 TG"]], nativeMessages ? "native" : "tg", v => {
+        try { localStorage.setItem("liuli-native-messages", v === "tg" ? "0" : "1"); } catch (e) {}
+    });
+    host.appendChild(el("div", "liuli-field__hint", "切换后重启 QQ 生效。只影响消息气泡和排列，输入框样式与消息入场动画保留。"));
+
     /* 窗口按钮（#4 #10） */
     host.appendChild(el("div", "liuli-panel__group", "窗口按钮"));
     seg(host, "标题栏控件", [["float", "悬浮"], ["native", "常驻（原版）"]], cfg.titlebar === "native" ? "native" : "float", v => { cfg.titlebar = v; save(); });

@@ -5,6 +5,12 @@
 // 4) 顽固容器内联覆盖 + 对比度修复
 
 const SLUG = "liuli-dsh-theme";
+// 原生消息布局：只影响聊天气泡/消息排列，输入框和动效保持琉璃。
+// localStorage 默认开启；设置页「布局 → 消息布局」可切回琉璃 TG 布局。
+const NATIVE_MESSAGES = (() => {
+    try { return localStorage.getItem("liuli-native-messages") !== "0"; }
+    catch (e) { return true; }
+})();
 import { installLayout, applyBar, nativeBarItem, applyAll as llLayoutPass, buildLayoutSection } from "./layout-custom.js";
 import { installArkExternal } from "./ark-external.js";
 import { installTransparentImages } from "./transparent-image.js";
@@ -20,7 +26,9 @@ import {
 beginBoot();
 installDiagRuntime();
 const ASSET_BASE = "local://profile/plugins/" + SLUG + "/assets/";
-const FILES = ["wallpaper.css", "qq-tokens.css", "palette.css", "liuli.css", "typography.css", "panel.css", "settings-page.css", "details.css", "no-dividers.css", "input-bar.css", "bubbles.css", "layout.css", "lists.css", "motion.css", "markdown.css", "layout-custom.css"];
+const FILES = ["wallpaper.css", "qq-tokens.css", "palette.css", "liuli.css", "typography.css", "panel.css", "settings-page.css", "details.css", "no-dividers.css", "input-bar.css", "bubbles.css", "layout.css", "lists.css", "motion.css", "markdown.css", "layout-custom.css"]
+    .filter(function (file) { return !(NATIVE_MESSAGES && file === "bubbles.css"); });
+if (NATIVE_MESSAGES) FILES.push("native-messages.css");
 const STYLE_ID = "liuli-dsh-theme";
 const WALLPAPER = ASSET_BASE + "wallpaper.jpg";
 // 默认壁纸不随插件发布：assets/wallpaper.css（内联壁纸）和 assets/wallpaper.jpg（取色用）
@@ -466,7 +474,7 @@ function saveSettings(cfg) {
  * 再显式删一遍已知键兜底；绝不碰 QQ 自己的 localStorage。
  * 返回是否成功（清 localStorage 或写配置任一失败即 false）。 */
 const LL_RESET_KNOWN_KEYS = [
-    "liuli-layout", "liuli-layout-seen", "liuli-dsh-mode", "liuli-dsh-wallpaper",
+    "liuli-layout", "liuli-layout-seen", "liuli-native-messages", "liuli-dsh-mode", "liuli-dsh-wallpaper",
     "liuli-dsh-wallpaper-rev", "liuli-dsh-main-viewport", "liuli-settings-tab",
     "liuli-md-render", "liuli-font", "liuli-dsh-settings", "liuli-color-roles",
     "liuli-wp-advice-dismissed"
@@ -1435,10 +1443,12 @@ function installSideListObserver() {
 }
 
 function liuliMessagePass() {
-    moveSenderIntoBubble();
-    groupMessages();
+    if (!NATIVE_MESSAGES) {
+        moveSenderIntoBubble();
+        groupMessages();
+        scheduleStick();      // 读位置的活放到下一帧，不在 DOM 变动回调里强制排版
+    }
     markQuoteRoots();
-    scheduleStick();          // 读位置的活放到下一帧，不在 DOM 变动回调里强制排版
 }
 
 
@@ -1506,8 +1516,8 @@ function liuliVisualPassNow() {
         if (performance.now() - (window.__llScrollT || 0) < 250) return;
         if (document.querySelector(".q-dialog-modal")) { mountInputBar(); return; }
         applyOverrides(); fixContrast(); normalizeColors(); keepWindowControlsVisible(); mountInputBar();
-        groupMessages(); syncBubbleHeight(); installTransparentImages(); stickAvatars(); markQuoteRoots();
-        moveSenderIntoBubble(); ensureHoverEntries(); llWatchContactList(); llGroupMembersPass();
+        if (!NATIVE_MESSAGES) { groupMessages(); syncBubbleHeight(); stickAvatars(); moveSenderIntoBubble(); }
+        installTransparentImages(); markQuoteRoots(); ensureHoverEntries(); llWatchContactList(); llGroupMembersPass();
         llMarkdownPass(); llLayoutPass();
     } catch (e) { }
 }
@@ -3280,6 +3290,7 @@ async function initPanel() {
     }
 
     const started = Date.now();
+    try { document.body.toggleAttribute("data-liuli-native-messages", NATIVE_MESSAGES); } catch (e) {}
     installRouteScope();
     try {
         const chunks = [];
@@ -3321,7 +3332,7 @@ async function initPanel() {
         try { installLayout(function () { llSyncPins(); }); } catch (e) { console.warn("[liuli-dsh-theme] layout failed:", e && e.message); }
         try { installArkExternal(window.liuli_api); } catch (e) { console.warn("[liuli-dsh-theme] ark external failed:", e && e.message); }
         installMarkdownObserver();
-        installAvatarStick();
+        if (!NATIVE_MESSAGES) installAvatarStick();
         ensureHoverEntries();
         installMessageObserver();
         liuliVisualPass();
