@@ -273,13 +273,17 @@ body[data-liuli-dark="0"] .q-tag--orange .title {
 .msg-content-container.container--others {
   background: rgba(var(--ll-acrylic), calc(var(--ll-material-opacity) + 0.28)) !important;
   border: 1px solid rgba(var(--ll-tint-rgb), 0.1) !important;
-  color: var(--ll-on-glass) !important;
 }
 
 /* 自己气泡 */
 .msg-content-container.container--self {
   background: rgba(var(--ll-brand-rgb), 0.32) !important;
   border: 1px solid rgba(var(--ll-brand-rgb), 0.4) !important;
+}
+
+/* 非原生消息模式下，气泡文字统一用主题 on-glass；原生模式交给 QQ/自定义气泡自己决定 */
+body:not([data-liuli-native-messages]) .msg-content-container.container--others,
+body:not([data-liuli-native-messages]) .msg-content-container.container--self {
   color: var(--ll-on-glass) !important;
 }
 
@@ -324,8 +328,8 @@ body[data-liuli-dark="0"] .message-container [class*="time"] {
   text-shadow: none !important;
 }
 
-.chat-msg-area .message,
-.chat-msg-area .text-element {
+body:not([data-liuli-native-messages]) .chat-msg-area .message,
+body:not([data-liuli-native-messages]) .chat-msg-area .text-element {
   color: var(--ll-on-glass) !important;
 }
 

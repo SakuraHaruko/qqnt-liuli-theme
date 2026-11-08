@@ -130,12 +130,9 @@ body {
 
   /* ── 气泡：亚克力 / 品牌容器 ── */
   --bubble_guest: rgba(var(--ll-acrylic), calc(var(--ll-material-opacity) + 0.12)) !important;
-  --bubble_guest_text: var(--ll-on-glass) !important;
   --bubble_host: rgba(var(--ll-brand-rgb), 0.22) !important;
-  --bubble_host_text: var(--ll-on-glass) !important;
   --bubble_host_1: var(--ll-brand) !important;
   --bubble_host_2: var(--ll-brand) !important;
-  --on_bubble_host_text: var(--ll-on-glass) !important;
   --on_bg_text: var(--ll-on-glass-2) !important;
 
   /* ── 徽标 ── */
@@ -193,6 +190,13 @@ body {
   --line_brand: var(--ll-brand-line) !important;
 }
 
+/* 原生消息布局：不覆盖气泡文字色，让 QQ 自定义气泡自己决定 */
+body:not([data-liuli-native-messages]) {
+  --bubble_guest_text: var(--ll-on-glass) !important;
+  --bubble_host_text: var(--ll-on-glass) !important;
+  --on_bubble_host_text: var(--ll-on-glass) !important;
+}
+
 /* 暗色下只需调整「反色」语义：亮底 → 暗字，暗底 → 亮字 */
 body[q-theme="dark"]:not([data-liuli-dark="0"]),
 body.q-theme-tokens-dark:not([data-liuli-dark="0"]),
@@ -200,10 +204,7 @@ body[data-liuli-dark="1"] {
   --text_black: var(--ll-on-glass) !important;
   --icon_black: var(--ll-on-glass) !important;
   --bubble_guest: rgba(var(--ll-acrylic), calc(var(--ll-material-opacity) + 0.12)) !important;
-  --bubble_guest_text: var(--ll-on-glass) !important;
   --bubble_host: rgba(var(--ll-brand-rgb), 0.22) !important;
-  --bubble_host_text: var(--ll-on-glass) !important;
-  --on_bubble_host_text: var(--ll-on-glass) !important;
   --overlay_mask_standard: rgba(var(--ll-scrim-rgb), 0.55) !important;
 }
 
