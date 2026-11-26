@@ -1,162 +1,140 @@
 <div align="center">
 
-# 🌊 琉璃 Liuli
+# 琉璃 Liuli
 
-**把 DSH 客户端的「琉璃」视觉语言搬到 QQNT 上的主题插件**
+**把 DSH 客户端的「琉璃」视觉语言搬到 QQNT 上的主题插件（SnowLora 版）**
 
-[![LiteLoaderQQNT](https://img.shields.io/badge/LiteLoaderQQNT-1.4.1-7c6ce6?style=flat-square)](https://github.com/LiteLoaderQQNT/LiteLoaderQQNT)
+[![SnowLora](https://img.shields.io/badge/SnowLora-0.3.0%2B-7c6ce6?style=flat-square)](#)
 [![QQ](https://img.shields.io/badge/QQ-9.9.36%20%28Win%29-1d9bf0?style=flat-square)](https://im.qq.com/)
-[![platform](https://img.shields.io/badge/platform-win%20%7C%20linux%20%7C%20mac-888?style=flat-square)](#)
 [![license](https://img.shields.io/badge/license-MIT-green?style=flat-square)](#)
 
 <img src="https://count.getloli.com/get/@qqnt-liuli-theme?theme=gelbooru" alt="访问计数" />
 
 </div>
 
+> LiteLoaderQQNT 版在 [liteloader 分支](https://github.com/LilycleHeart/qqnt-liuli-theme/tree/liteloader)，安装器见 [Releases](https://github.com/LilycleHeart/qqnt-liuli-theme/releases/latest)。
+
 ---
 
-> 从壁纸取色，用 Material Color Utilities 派生整套 M3 配色，给 QQNT 换上一层会跟着壁纸呼吸的磨砂玻璃外观。**不依赖 BetterQQNT。**
+> 从壁纸取色，用 Material Color Utilities 派生整套 M3 配色，给 QQNT 换上一层会跟着壁纸呼吸的磨砂玻璃外观。
+
+本仓库的 main 分支是 **SnowLora 版**：由 SnowLora 外部注入，不修改 QQ 安装文件，插件在 QQ 设置 → SnowLora 页管理。
 
 > [!IMPORTANT]
-> **只支持 Windows 版 QQ 9.9.36**（LiteLoaderQQNT 1.4.1）。我们只在这个版本上开发和测试，其它版本（更旧的 9.9.21、9.9.28，或以后的新版）不保证兼容，可能出现输入框点不动、界面错位、启动报「文件已损坏」等问题。遇到问题请先把 QQ 更新 / 安装到 9.9.36 再试，详见 [支持的版本](#支持的版本)。
+> 只在 **Windows 版 QQ 9.9.36** + **SnowLora 0.3.0 及以上**上开发和测试，其它版本不保证兼容。
 
-## 📸 预览
+## 预览
 
 <div align="center">
 
-<!-- SCREENSHOTS -->
-<img src="assets/screenshots/chat.jpg" alt="聊天界面实机截图" width="760" />
+<img src="https://raw.githubusercontent.com/LilycleHeart/qqnt-liuli-theme/liteloader/assets/screenshots/chat.jpg" alt="聊天界面实机截图" width="760" />
 <br/>
 <sub>实机截图（名字、消息、头像为演示内容）</sub>
 
 <br/><br/>
 
-<img src="assets/screenshots/settings.jpg" alt="设置页实机截图" width="560" />
+<img src="https://raw.githubusercontent.com/LilycleHeart/qqnt-liuli-theme/liteloader/assets/screenshots/settings.jpg" alt="设置页实机截图" width="560" />
 
 <br/>
-<sub>设置页实机截图</sub>
+<sub>设置页实机截图（LiteLoader 版画面；SnowLora 版面板相同，入口在 QQ 设置 → 琉璃）</sub>
 
 </div>
 
-## ✨ 功能
+## 功能
 
-| | 功能 | 说明 |
-|---|---|---|
-| 🎨 | **动态色板** | 从壁纸取色，用 Material Color Utilities 派生整套 M3 配色，亮/暗跟随 QQ；「配色」里可以指定强调色、选中项、自己和对方的气泡各用哪种颜色 |
-| 🧊 | **磨砂玻璃** | 会话列表、详情栏、弹层、右键菜单都是壁纸上的半透明材质 |
-| 💬 | **TG 式布局** | 连续消息合并、名字进气泡、单行输入栏、指向唤出的顶部胶囊 |
-| 📝 | **Markdown 行内渲染** | `` `代码` ``、`**粗体**`、`*斜体*`、`~~删除线~~`、`\|\|剧透\|\|`（移植自 BetterQQNT） |
-| 🔔 | **@ 高亮** | @我 / @全体成员 暖色淡底，@别人 品牌色 |
-| 🌐 | **卡片用浏览器打开** | 装了 LiteLoader 后点 B 站、腾讯文档等「QQ小程序」卡片会弹「文件已损坏」，琉璃改成取卡片里的网页链接用默认浏览器打开。同时装了 QQ 增强时交给 QQ 增强处理，不会打开两次 |
-| 🖌️ | **名字颜色** | 统一用 MCU 派生的第三色（tertiary），和主题同源又一眼可分 |
-| 🌀 | **消息入场** | 打开会话时级联浮入，新消息单条浮入（遵守系统「减少动画」） |
-| 🔤 | **自定义字体** | 设置页里选本机已安装的字体 |
-| 🧩 | **布局自定义** | 右键菜单可切「只显示图标」并自定义顺序；输入框里放几个按钮、放哪些、顺序，「更多」宫格里的顺序都能调；左侧边栏可隐藏空间、更多等按钮；窗口按钮可选「悬浮」或「常驻（原版标题栏）」 |
-| ⚙️ | **设置页** | 材质模糊/透明度/泛光/阴影、壁纸遮罩（亮色、暗色主题分开设置，颜色可选亮或暗；滑条提示里有推荐区间）、自定义壁纸（壁纸太亮或太暗、和明暗模式不搭时会提示切换）、明暗模式、配色、Markdown 开关、字体 |
-| 🩺 | **导出诊断包** | 设置页「诊断」小节把环境、插件状态、日志、壁纸状态打成 zip，排查「启动报错」「壁纸不显示」 |
-
-## 📦 安装
-
-### 方式一：一键安装器（推荐）
-
-到 **[Releases](https://github.com/LilycleHeart/qqnt-liuli-theme/releases/latest)** 下载 `QQNT-LiteLoader-Installer.exe`，双击点「一键安装」，它会自动装好 LiteLoaderQQNT + 本主题并重开 QQ。「还原」按钮可一键回退。
-
-> 安装器只装 **LiteLoader + 琉璃主题**。
-
-### 方式二：手动安装
-
-**第一步：装好 LiteLoaderQQNT**
-
-本插件是标准 [**LiteLoaderQQNT**](https://github.com/LiteLoaderQQNT/LiteLoaderQQNT) 插件，先按官方方式让 QQ 加载 LiteLoader。
-
-QQ 9.9.x 会校验自身文件，直接改会被拦。用**文件校验补丁**绕过（向作者索取，或从上面的安装器里解出）：
-
-| 文件 | 放到哪里 | 作用 |
-|---|---|---|
-| `dbghelp_x64.dll` → 改名 `dbghelp.dll` | QQ 安装目录（和 `QQ.exe` 同级，如 `C:\Program Files\Tencent\QQNT\`） | 跳过文件校验，加载 LiteLoader |
-| `QQ.exe`（补丁版） | QQ 安装目录，覆盖原来的 | 配套补丁，缺它启动会报「文件损坏」 |
-
-> **先备份**原来的 `dbghelp.dll` 和 `QQ.exe` 再覆盖。完整步骤见 [LiteLoaderQQNT 官方文档](https://liteloaderqqnt.github.io/guide/install.html)。
-
-**第二步：装插件**
-
-1. 把本仓库放到 `LiteLoaderQQNT\plugins\liuli-dsh-theme\`
-2. 重启 QQ
-3. QQ 设置左栏找到「**琉璃**」，选一张壁纸，主题色就从它取
-
-### 支持的版本
-
-| 项目 | 版本 |
+| 功能 | 说明 |
 |---|---|
-| QQ | **Windows 9.9.36**（Electron 40），唯一支持的版本 |
-| LiteLoaderQQNT | 1.4.1（安装器内置） |
+| **动态色板** | 从壁纸取色，用 Material Color Utilities 派生整套 M3 配色，亮/暗跟随 QQ；「配色」里可以指定强调色、选中项、自己和对方的气泡各用哪种角色 |
+| **磨砂玻璃** | 会话列表、详情栏、弹层、右键菜单都是壁纸上的半透明材质 |
+| **聊天气泡** | TG / 原版 / TIM；原版与 TIM 保留各自气泡形状，颜色角色、不透明度、模糊和阴影跟随主题；TG / TIM 连续消息合并头像，可选头像居上或居下；TIM 可选名称与标签置于气泡内或外；气泡最大宽度 40%–100%，大小独立设置，纯图片消息可隐藏昵称和头衔 |
+| **消息文字** | 正文、昵称、头衔字号分别设置；昵称不超过正文大小，长昵称在消息范围内省略 |
+| **滚动时间提示** | 默认关闭，保留 QQ 原生时间标签；开启后原生时间标签隐藏且不占空间，滚动停止 350 ms 才更新顶部时间 |
+| **置顶分组** | 置顶会话合为可折叠的一组，显示数量，支持可选强调色；选中态保留完整圆角 |
+| **视频壁纸** | 本地 H.264 MP4 / WebM，静音循环，首帧取色；窗口隐藏时暂停，减少动态效果时显示首帧 |
+| **Markdown 行内渲染** | `` `代码` ``、`**粗体**`、`*斜体*`、`~~删除线~~`、`\|\|剧透\|\|`（移植自 BetterQQNT） |
+| **@ 高亮** | @我 / @全体成员 暖色淡底，@别人 品牌色 |
+| **名字颜色** | 统一用 MCU 派生的第三色（tertiary），和主题同源又一眼可分 |
+| **消息入场** | 打开会话时级联浮入，新消息单条浮入（遵守系统「减少动画」） |
+| **自定义字体** | 设置页「文字」里填本机已安装的字体名，留空回默认 |
+| **布局自定义** | 悬浮标题栏与导航栏仅效率模式生效，经典模式保留 QQ 原生布局；右键菜单可切「只显示图标」并自定义顺序；输入框可选悬浮／原版布局，原版保留 QQ 工具栏、编辑区、发送按钮和高度拖动；悬浮布局可调整按钮数量和顺序；左侧边栏可隐藏分区 |
+| **卡片用浏览器打开** | 点 B 站、腾讯文档等「QQ小程序」卡片时不再走 QQ 内置的打开逻辑，改取卡片里的网页链接用默认浏览器打开；同时装了 QQ 增强时也会优先使用琉璃的处理 |
+| **设置面板** | 「外观 / 壁纸 / 配色 / 布局 / 文字 / 诊断」六个分区：材质模糊、不透明度、泛光、阴影、亮色与暗色主题遮罩、壁纸与适应模式、布局及字体等 |
+| **导出诊断包** | 「诊断」分区把运行环境、主题资源、日志、UI/壁纸状态打成 zip，附带「打开文件夹」和最近错误列表 |
 
-我们只在 QQ 9.9.36 上开发和测试，**不保证其它版本的兼容性**，也不针对其它版本修问题。已知旧版问题：9.9.28 上输入框只有最左边一条能点（同一台机器换 9.9.36 正常）。提 issue 前请先确认 QQ 是 9.9.36（QQ 设置 → 关于）。
+## 安装
 
-手动安装时注意：LiteLoaderQQNT 1.4.1 在这个版本上需要把 `src/main/store.js` 里的 `dirent.path` 改成 `LiteLoader.path.plugins`（Electron 40 去掉了 `fs.Dirent.path`）。
+### 方式一：琉璃套件版安装器
 
-## 🗂️ 结构
+在本仓库 [v1.3.5+snowlora.2](https://github.com/LilycleHeart/qqnt-liuli-theme/releases/tag/v1.3.5%2Bsnowlora.2) 下载 `SnowLora-Liuli-Installer-2.0.0.exe`，一次装好加载器 SnowLora 和琉璃主题。
+
+### 方式二：从本地安装
+
+在本仓库 [Releases](https://github.com/LilycleHeart/qqnt-liuli-theme/releases) 下载 `qqnt-liuli-theme-<版本>.zip`（SnowLora 版的 release tag 形如 `v1.3.5+snowlora.2`），到 QQ 设置 → SnowLora → 插件管理 → 本地安装，选择 zip 文件。
+
+### 方式三：在线安装
+
+插件索引 [SnowLuma/snowlora-plugins](https://github.com/SnowLuma/snowlora-plugins) 当前未公开。索引公开后，本插件会出现在 SnowLora 设置页的「可安装插件」里，可直接安装或更新。
+
+### 手动放置（开发者）
+
+把本仓库文件复制到 SnowLora 目录下的 `assets/qqnt-liuli-theme/`，确认 `snowlora-plugin.json` 里规则的 `script` 指向 `load.js`，重启 QQ。
+
+## 设置入口
+
+QQ 设置 → **琉璃**。
+
+## 与 LiteLoader 版的差异
+
+- **宿主接口**：读资源、开外部链接、导诊断包走 SnowLora 的宿主通道（`window.LiuliHost`），不再用 LiteLoader 的 preload / `contextBridge`；设置项存在 localStorage。
+- **设置面板**：挂在 QQ 设置窗的「琉璃」导航页里，不再使用 LiteLoader 的设置窗口组件；标题栏也不放主题齿轮。
+- **多窗口**：`load.js` 在 JS 侧接管窗口选择——主窗、独立聊天窗（`#/chat`）、聊天记录（`#/forward`）、设置（`#/setting`）、图片查看器等都会注入；`#/mini` 等迷你窗不注入。
+- **日志与诊断**：SnowLora 没有 LiteLoader 的 `plugin.log` 机制，主进程日志轮转不适用；诊断包由 SnowLora 侧的 `diagnostics.cjs` 生成，格式与 LiteLoader 版 main/diag.js 不同。
+- **壁纸比例**：沿用 SnowLora 适配版的 `primeImageRatio` + boot 前解码，未重复移植 LiteLoader 版的对应修复。
+- **版本号**：形如 `<LiteLoader 版版本>+snowlora.N`（如 `1.3.5+snowlora.2`），前半段对应 LiteLoader 版的功能基线。
+
+## 目录结构
 
 ```
-manifest.json
-main/index.js        主进程：日志、自己的 uid（给 @ 高亮用）、诊断包导出（main/diag.js）
-preload/index.js     暴露 selfUid / openExternal / diagExport / diagLog / diagOpenPath
-renderer/index.js    注入 CSS、路由作用域、动态色板、布局修补、Markdown、@ 高亮、入场动画、设置页
-renderer/diag.js     渲染进程诊断：启动标记、错误环形缓冲、本地存储/壁纸快照、壁纸操作审计
-assets/              各层 CSS、MCU（mcu.js）、图标
+snowlora-plugin.json  插件清单：id、版本、minSnowLora、窗口规则（script 指向 load.js）
+load.js               主进程侧：窗口选择、注入时机、按 wc 串行注入、日志
+diagnostics.cjs       宿主诊断：收集环境/资源/日志/UI 状态，导出 zip
+window-state.cjs      记住 QQ 设置窗的位置
+resources.cjs         预读 CSS 与 renderer 脚本，注入时一并交给渲染侧
+zip.cjs               诊断包的 zip 打包
+renderer/index.js     注入 CSS、路由作用域、动态色板、布局修补、Markdown、@ 高亮、入场、设置面板
+renderer/host.js      宿主桥：selfUid / openExternal / diagExport / diagOpenPath
+renderer/qq.js        QQ 内核与消息数据访问
+renderer/color-roles.js  配色角色（强调色、选中项、气泡等）
+renderer/layout-custom.js 布局自定义
+renderer/ark-external.js  「QQ小程序」卡片改用外部浏览器打开
+renderer/motion.js    消息入场动画
+renderer/diag.js      渲染进程诊断：启动标记、错误环形缓冲、壁纸状态
+assets/               各层 CSS、MCU（mcu.js）
 ```
 
-## 🕳️ 踩过的坑（改之前必看）
+## 诊断包
 
-1. **`data-hash` / `data-liuli-scope` 必须自己同步**。主题规则挂在 `body[data-hash^="#/main"]` 和 `body[data-liuli-scope="main"]` 下。QQ 9.9.36 的 vue-router 不派发 hashchange，要用定时器轮询兜底（400ms）。
-2. **`--ll-*` 令牌必须齐**。缺一个可能让整条声明作废：`--ll-scrim` 缺失时 `rgba(var(--ll-scrim), …)` 解析失败，壁纸静默消失。
-3. **CSS 里不能用 `url("local://…")`**，`background-image` 会被 CSP 挡掉。壁纸必须 base64 内联。
-4. **`#app::before` 承载壁纸**，不能放 body：`#app` 有 `overflow:hidden`，`.global-container` 是 `position:fixed; z-index:1`。
-5. **右键菜单不能挂 backdrop-filter / transform**：「输入」/「时唤起」的子菜单是嵌在父菜单里的 `position:fixed`，父级一旦成为定位参照，子菜单就错位。模糊放在 `::before` 上。
-6. **不要盖全屏噪点层、不要给气泡文字加阴影**：两者都会让字发虚。半透明层上的字只能用灰度抗锯齿，本来就比 ClearType 软。
-7. **滚动时不要读 `innerText`**：会强制排版。DOM 观察回调要合并（150ms），只读 `textContent`。
-8. **消息数据**：`.message` 元素上的 `__VUE__[0].props.msgRecord`。
+QQ 设置 → 琉璃 →「诊断」分区：可勾选是否包含聊天窗口截图（默认不勾），点「导出诊断包」，旁边的「打开文件夹」定位到 zip；「最近错误」列表可展开查看本次启动捕获的错误和警告。
 
-## 🖼️ 壁纸
+包里是运行环境、主题资源、日志、UI 与壁纸状态；不含聊天记录。
 
-插件不带默认壁纸。装好后在设置页「琉璃」里选一张图，主题色会从这张图取。
+## 发布
 
-也可以放一张本地默认壁纸（不会被提交）：
-- `assets/wallpaper.jpg`：取色用
-- `assets/wallpaper.css`：内联成 base64 的 `#app::before` 背景（CSS 里不能用 `local://`，见坑 3）
+```bash
+node <snowlora-plugins>/tools/pack-plugin.mjs . --repo LilycleHeart/qqnt-liuli-theme
+gh release create "v<版本>" --repo LilycleHeart/qqnt-liuli-theme --latest=false "dist/qqnt-liuli-theme-<版本>.zip"
+```
 
-没有壁纸时取色回退到 `#1d9bf0`。
+`--latest=false` 是必须的：本仓库的 `releases/latest` 留给 **LiteLoader 版的一键安装器**——liteloader 分支 README 里的安装器链接、QQ 增强 README 里的安装说明都依赖它。
 
-### 壁纸不显示怎么排查
+发完之后把 `dist/*.index-entry.json` 的内容提 PR 到 [SnowLuma/snowlora-plugins](https://github.com/SnowLuma/snowlora-plugins) 的 `plugins.json`，规范见该仓库的 `docs/`。
 
-1. **先重选一次图**：保存失败不再被静默吞掉，会直接弹 toast（含异常名与消息），例如 `QuotaExceededError: …`。
-2. **选图会自动压缩**：原图（≤2560 宽）优先保留，超预算再按 2560 → 1920 → 1440 → 1080 宽、质量 0.86 → 0.8 逐档压，目标 dataURL ≤3.5MB；仍超限会在 toast 里说明（仍允许保存，localStorage 写失败再提示）。
-3. **跨窗口同步兜底**：每次保存会写 `liuli-dsh-wallpaper-rev`（毫秒字符串），主窗口每 1.5 秒只读这个小键，变了才重新读壁纸并渲染；`storage` 事件路径保留，两条路都能到。主窗口启动时若本地有壁纸但 `#app::before` 没有背景图，会自动重渲染一次。
-4. **还不行就导出诊断包**（见下）：`snapshots/*.json` 里看 `wallpaper.applied.pseudoBgContainsUrl`、`wallpaper.decodeOk`、`checks` 里的 `[X]` 项，`logs/session.log` 里看 `wallpaper:persist` / `wallpaper:encode` / `wallpaper:poll` 审计。
+## 致谢
 
-## 🩺 导出诊断包（排障）
+感谢 [MliKiowa](https://github.com/MliKiowa) 开发的 [SnowLora](https://github.com/SnowLuma/SnowLora) 加载器，以及 [SnowLuma](https://github.com/SnowLuma) 的维护工作。SnowLora 提供了本项目运行所需的加载与窗口注入能力，是 SnowLora 版的重要基础，采用 MIT 许可。
 
-QQ 设置 → 左栏「**琉璃**」→ 拉到面板底部「**诊断**」小节：
+完整贡献说明见 [贡献者](CONTRIBUTORS.md)。
 
-- `[ ] 包含聊天窗口截图（可能包含当前聊天画面）` —— 默认**不勾**，也决定是否附带壁纸缩略图；**设置页截图默认包含**（不含聊天内容）
-- 点「**导出诊断包**」，状态行显示「已导出到 …」，旁边「**打开文件夹**」直接定位到 zip
-- 导出期间按钮禁用并显示「正在收集…」；失败会把异常名与消息显示在状态行、弹 toast，并写入 `session.log`（不会静默）
-- 「最近错误：N 条」可展开，看本次启动捕获的错误/警告（与诊断包里的环形缓冲同一份数据）
+## 问题反馈
 
-**包里有什么**（zip 内路径只用 ASCII）：`report.txt`（人读总报告 + 结论清单）、`meta.json`、`environment.json`、`snapshots/window-<id>.json`（每个窗口的主题注入状态、`#liuli-dsh-theme` 长度/规则数、关键 CSS 变量、`#liuli-embedded` 面板控件计算样式、壁纸状态、`#app::before`、localStorage 键与配额、storage 事件、壁纸操作审计、错误环形缓冲、中文检查结论；**同步快照不含逐文件 `inStyle`**，逐文件的 CSS 加载/注入判定在 `report.txt` 第 8 节的 payload 快照与 `checks` 里）、`logs/session.log`、QQ 日志与其它插件日志尾部、设置页截图（默认）与聊天截图（勾选）。
-
-**隐私边界**：不采集 **聊天记录库（`nt_msg.db`）**、表情/图片缓存、聊天内容；设置页截图默认包含、聊天窗口截图默认关闭；文本统一脱敏（`uin=` / `uid=` / 邮箱 / 长 base64 / `sk-` / `Bearer`）；壁纸只留长度与 MIME，**不留完整 dataURL**；localStorage 里只有琉璃自己的 `liuli-*` 键保留值预览，QQ 内核与其它插件的键只留「键名 + 长度 + 是否合法 JSON」，疑似敏感键（含 `token` / `pass` / `cookie` / `session` / `uid` / `device`）只留键名与长度。
-
-**导出位置**：桌面 `琉璃诊断包-<yyyyMMdd-HHmmss>.zip`；桌面不可写时依次回退「文档 → 临时目录 → 插件 `data/liuli-dsh-theme/diag/`」，并额外复制一份到 `diag/`（安装器诊断包会自动带上最新一份）。`diag/` 里最多保留 3 个 zip（文件名同桌面格式），旧的自动清理。
-
-> 安装器（`QQNT-LiteLoader-Installer.exe`）自己也能导出 `QQ诊断包-<时间戳>.zip`，那里偏系统/补丁层；插件这个包偏渲染进程与壁纸细节，两者互补。
-
-## 📋 待办
-
-- 亮色、暗色的颜色角色按 Material 3（Material Color Utilities）的标准配对，以「没有壁纸」为基准（亮色底纯白、暗色底纯黑）实测；壁纸太暗或太亮时请按滑条提示调高不透明度或遮罩
-
----
-
-<div align="center">
-<sub>移植自 <a href="https://github.com/LilycleHeart/dsh-liuli-ui-enhance">dsh-liuli-ui-enhance</a> · 基于 <a href="https://github.com/LiteLoaderQQNT/LiteLoaderQQNT">LiteLoaderQQNT</a></sub>
-</div>
+到 [Issues](https://github.com/LilycleHeart/qqnt-liuli-theme/issues) 提。请先确认 QQ 是 9.9.36、SnowLora 是 0.3.0 以上，并附上设置页导出的诊断包（不含聊天内容）。

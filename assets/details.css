@@ -48,6 +48,7 @@
  * .forward-msg 实测 bg: rgba(0,0,0,0)、无边框、radius 8px，
  * 在壁纸上只有一条极淡的描边，完全看不出是卡片。
  * ════════════════════════════════════════════════════════════ */
+@scope (body:not([data-liuli-chat-style='classic'])) {
 .forward-msg {
   background: rgba(var(--ll-acrylic), calc(var(--ll-material-opacity) + 0.14)) !important;
   backdrop-filter: blur(14px) saturate(1.4) !important;
@@ -58,23 +59,25 @@
 }
 
 .forward-msg .count,
-.forward-msg [class*="count"] {
+.forward-msg [class*='count'] {
   color: var(--ll-on-glass-2) !important;
   border: none !important;
 }
 
-.forward-msg [class*="title"],
-.forward-msg [class*="summary"] {
+.forward-msg [class*='title'],
+.forward-msg [class*='summary'] {
   color: var(--ll-on-glass) !important;
 }
 
 /* ark 卡片（小程序/富媒体消息）同款材质 */
 .ark-msg-content-container,
-[class*="ark-msg"] {
+[class*='ark-msg'] {
   background: rgba(var(--ll-acrylic), calc(var(--ll-material-opacity) + 0.12)) !important;
   border: 1px solid rgba(var(--ll-tint-rgb), 0.08) !important;
   border-radius: var(--ll-radius-sm) !important;
 }
+
+} /* 原版卡片保留 QQ 自带外观 */
 
 /* ════════════════════════════════════════════════════════════
  * 3. 链接
@@ -87,7 +90,7 @@
 .text-link,
 .text--link,
 a.text-link,
-[class*="text-link"],
+[class*='text-link'],
 .msg-content-container .text-link {
   color: var(--ll-link, var(--ll-brand)) !important;
   text-decoration-color: rgba(var(--ll-brand-rgb), 0.5) !important;
@@ -98,15 +101,46 @@ a.text-link,
   color: var(--ll-brand-hover) !important;
 }
 
+/* 链接预览是 text-element 内的 link-info，不是 ark 卡片。
+ * QQ 的摘要另外声明了浅色文字，必须按实际文本节点覆盖；图标、缩略图和
+ * 个性装扮不进入此规则。角色变量随配色更新，TG / TIM / 原版共用。 */
+body .message-container .msg-content-container.container--self:not(.container--personalization) {
+  --ll-message-link: var(--ll-bubble-self-link, var(--ll-bubble-self-fg, var(--ll-on-primary-container)));
+  --ll-link-card-bg: var(--ll-bubble-self, rgba(var(--ll-acrylic), 0.86));
+  --ll-link-card-fg: var(--ll-bubble-self-fg, var(--ll-on-primary-container));
+}
+body .message-container .msg-content-container.container--others:not(.container--personalization) {
+  --ll-message-link: var(--ll-bubble-other-link, var(--ll-link, var(--ll-brand)));
+  --ll-link-card-bg: var(--ll-bubble-other, rgba(var(--ll-acrylic), 0.86));
+  --ll-link-card-fg: var(--ll-bubble-other-fg, var(--ll-on-glass));
+}
+body .message-container .msg-content-container:is(.container--self, .container--others):not(.container--personalization) .text-element :is(.text-link, .text--link),
+body .message-container .msg-content-container:is(.container--self, .container--others):not(.container--personalization) .text-element :is(.text-link, .text--link) > span:not([class]) {
+  color: var(--ll-message-link) !important;
+  text-decoration-color: color-mix(in srgb, var(--ll-message-link) 55%, transparent) !important;
+}
+body .message-container .msg-content-container:is(.container--self, .container--others):not(.container--personalization) .text-element .link-info .link-info__content {
+  background: var(--ll-link-card-bg) !important;
+  color: var(--ll-link-card-fg) !important;
+}
+body .message-container .msg-content-container:is(.container--self, .container--others):not(.container--personalization) .text-element .link-info .link-info__content :is(.link-info__title, .link-info__title > span, .link-info__desc) {
+  color: var(--ll-link-card-fg) !important;
+}
+
+@scope (body:not([data-liuli-chat-style='classic'])) {
 /* 自己的气泡是浅底：链接用第三色，不能跟正文一个颜色（上面 .text-element * 的规则会把它染成正文色） */
 .message-container .msg-content-container.container--self .text-link,
 .message-container .msg-content-container.container--self .text--link,
 .message-container .msg-content-container.container--self .text-element .text-link,
 .message-container .msg-content-container.container--self .text-element .text--link,
-.message-container .msg-content-container.container--self .text-element [class*="text-link"],
-.message-container .msg-content-container.container--self .text-element [class*="text-link"] * {
+.message-container .msg-content-container.container--self .text-element [class*='text-link'],
+.message-container .msg-content-container.container--self .text-element [class*='text-link'] * {
   color: var(--ll-bubble-self-link, var(--ll-tertiary)) !important;
-  text-decoration-color: color-mix(in srgb, var(--ll-bubble-self-link, var(--ll-tertiary)) 55%, transparent) !important;
+  text-decoration-color: color-mix(
+    in srgb,
+    var(--ll-bubble-self-link, var(--ll-tertiary)) 55%,
+    transparent
+  ) !important;
 }
 
 /* 自己发的转发卡片：和自己的气泡同色 */
@@ -117,18 +151,28 @@ a.text-link,
   border-color: transparent !important;
 }
 .message-container--self .forward-msg,
-.message-container--self .forward-msg [class*="title"],
-.message-container--self .forward-msg [class*="summary"],
-.message-container--self .forward-msg [class*="content"],
-.message-container--self .forward-msg [class*="text"] {
+.message-container--self .forward-msg [class*='title'],
+.message-container--self .forward-msg [class*='summary'],
+.message-container--self .forward-msg [class*='content'],
+.message-container--self .forward-msg [class*='text'] {
   color: var(--ll-bubble-self-fg, var(--ll-on-glass)) !important;
 }
 .message-container--self .forward-msg .count,
-.message-container--self .forward-msg [class*="count"],
-.message-container--self .forward-msg [class*="footer"] {
-  color: color-mix(in srgb, var(--ll-bubble-self-fg, var(--ll-on-glass)) 70%, transparent) !important;
-  border-color: color-mix(in srgb, var(--ll-bubble-self-fg, var(--ll-on-glass)) 15%, transparent) !important;
+.message-container--self .forward-msg [class*='count'],
+.message-container--self .forward-msg [class*='footer'] {
+  color: color-mix(
+    in srgb,
+    var(--ll-bubble-self-fg, var(--ll-on-glass)) 70%,
+    transparent
+  ) !important;
+  border-color: color-mix(
+    in srgb,
+    var(--ll-bubble-self-fg, var(--ll-on-glass)) 15%,
+    transparent
+  ) !important;
 }
+
+} /* 主题气泡配色 */
 
 /* ════════════════════════════════════════════════════════════
  * 4. 未读气泡
@@ -157,4 +201,49 @@ a.text-link,
 .q-badge-sub.q-badge-dot,
 .q-badge-dot {
   background: var(--ll-brand) !important;
+}
+
+/* 实底按钮只绘制一层外轮廓：透明边框保留原生尺寸，避免同色边框与背景
+ * 在半像素坐标处分别抗锯齿，形成圆角边缘的深浅台阶。 */
+body .q-button.q-button--primary {
+  border-color: transparent !important;
+  background-clip: border-box !important;
+}
+
+/* 群文件容量条在 SVG 属性中写死蓝/灰色，没有经过 QQ 的颜色 token。
+ * 仅替换已确认的容量条配色，文件类型图标和错误/警告状态继续使用原色。 */
+.group-file-footer-container .progress > .line > svg > line[stroke='#e0e0e0' i] {
+  stroke: var(--ll-stroke-2) !important;
+}
+.group-file-footer-container .progress > .line > svg > line[stroke='#0099ff' i] {
+  stroke: var(--ll-brand) !important;
+}
+
+/* 图片查看器只给控制栏上材质，不改变图片容器的 transform、尺寸和事件。 */
+body[data-hash^='#/image-viewer'] .main-area__header,
+body[data-hash^='#/image-viewer'] .main-area__footer {
+  background: rgba(var(--ll-acrylic), max(var(--ll-material-opacity, 0.5), 0.72)) !important;
+  backdrop-filter: var(--ll-material-blur) !important;
+  -webkit-backdrop-filter: var(--ll-material-blur) !important;
+  color: var(--ll-on-glass) !important;
+  border: none !important;
+}
+body[data-hash^='#/image-viewer'] .main-area__header .q-svg-icon,
+body[data-hash^='#/image-viewer'] .main-area__footer .q-svg-icon {
+  --340fd034: var(--ll-on-glass) !important;
+  color: var(--ll-on-glass) !important;
+}
+body[data-hash^='#/image-viewer'] .main-area__footer .image-viewer__size {
+  color: var(--ll-on-glass) !important;
+}
+body[data-hash^='#/image-viewer'] .image-viewer__icon:hover {
+  background: rgba(var(--ll-brand-rgb), 0.14) !important;
+  border-radius: 8px;
+}
+body[data-hash^='#/image-viewer'] .window-control-area__btn.close:hover {
+  background: var(--ll-danger) !important;
+}
+body[data-hash^='#/image-viewer'] .window-control-area__btn.close:hover .q-svg-icon {
+  --340fd034: var(--ll-on-danger) !important;
+  color: var(--ll-on-danger) !important;
 }

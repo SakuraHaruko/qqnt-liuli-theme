@@ -1,7 +1,7 @@
 // 琉璃主题插件 · 透明图片不画气泡底板
 // 图片一进 DOM 就先按「无底板」渲染（data-liuli-alpha="pending"），采样确认不透明后再把底板补回来，
 // 这样透明图（表情包、贴纸）不会先闪一下气泡。alpha 用画布采样，取不到像素时读 PNG/WebP 文件头。
-
+(() => {
 const MARK = "data-liuli-alpha";
 const CACHE = new Map();      // src -> true / false
 const PENDING = new Map();    // src -> Promise
@@ -141,7 +141,7 @@ function queueScan() {
     requestAnimationFrame(scan);
 }
 
-export function installTransparentImages() {
+function installTransparentImages() {
     if (!observer) {
         // 只关心「新插入的图片 / 消息容器」，别被聊天列表的滚动变更牵着走
         observer = new MutationObserver(function (muts) {
@@ -159,3 +159,6 @@ export function installTransparentImages() {
     }
     queueScan();
 }
+
+window.LiuliTransparentImage = { installTransparentImages };
+})();

@@ -12,17 +12,24 @@
 .resize-handler,
 .resize-handler.ew,
 .resize-handler.ns,
-[class*="resize-handler"] {
+[class*='resize-handler'] {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   opacity: 0 !important;
 }
-/* 悬停时给一点点提示，避免用户找不到拖拽位置 */
+/* 悬停/拖动时也不画整条色带；保留原节点尺寸、cursor 与鼠标事件。 */
 .resize-handler:hover,
-[class*="resize-handler"]:hover {
-  opacity: 1 !important;
-  background: rgba(var(--ll-brand-rgb), 0.25) !important;
+[class*='resize-handler']:hover {
+  opacity: 0 !important;
+  background: transparent !important;
+}
+.resize-handler > div,
+.resize-handler::before,
+.resize-handler::after {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 /* 2. 玻璃层之间不留缝：缝隙会漏出壁纸，形成"假分割线" */
@@ -96,9 +103,8 @@
  */
 .group-box,
 .user-profile-card:not(.topbar-profile) {
-  box-shadow:
-    0 0 calc(8px + 26px * var(--ll-glow-strength, 0.15))
-        rgba(var(--ll-brand-rgb), calc(var(--ll-glow-strength, 0.15) * 0.55)) !important;
+  box-shadow: 0 0 calc(8px + 26px * var(--ll-glow-strength, 0.15))
+    rgba(var(--ll-brand-rgb), calc(var(--ll-glow-strength, 0.15) * 0.55)) !important;
 }
 
 /* 相邻拼接的层：完全不要外发光，避免在接缝处留下暗带 */
@@ -117,4 +123,3 @@
 .container-sidebar {
   margin-right: 0 !important;
 }
-

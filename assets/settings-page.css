@@ -38,7 +38,9 @@
   border: none !important;
   transition: background-color 160ms ease !important;
 }
-.nav-item:hover { background: rgba(var(--ll-tint-rgb), 0.07) !important; }
+.nav-item:hover {
+  background: rgba(var(--ll-tint-rgb), 0.07) !important;
+}
 .nav-item-active {
   background: rgba(var(--ll-brand-rgb), 0.18) !important;
   color: var(--ll-on-glass) !important;
@@ -89,26 +91,25 @@
 }
 
 /* 右侧设置项之间的线也去掉 */
-.setting-main [class*="item"],
-.setting-main [class*="row"],
-.setting-main [class*="cell"] {
+.setting-main [class*='item'],
+.setting-main [class*='row'],
+.setting-main [class*='cell'] {
   border-top: none !important;
   border-bottom: none !important;
 }
 
 /* 文字加深一档，保证在模糊壁纸上的对比度 */
 .setting-main,
-.setting-main [class*="label"],
-.setting-main [class*="name"],
-.setting-main [class*="title"] {
+.setting-main [class*='label'],
+.setting-main [class*='name'],
+.setting-main [class*='title'] {
   color: var(--ll-on-glass) !important;
 }
 
-.setting-main [class*="desc"],
-.setting-main [class*="hint"] {
+.setting-main [class*='desc'],
+.setting-main [class*='hint'] {
   color: var(--ll-on-glass-2) !important;
 }
-
 
 /* ── 设置页主区可滚动（2026-10-29）──
  * 实测：.setting-main 是 overflow:visible，上层 #app 是 overflow:hidden，
@@ -183,8 +184,12 @@
 /* 诊断状态：本来就是 M3 角色（--ll-success = tertiary / --ll-danger = error），
  * 后面那截字面色只是 var() 回退值 —— 只在 JS 动态色板没注入时兜底，
  * 不参与配色，所以保留不动（--ll-success 在 palette.css 里没有静态值）。 */
-.liuli-diag-status.is-ok { color: var(--ll-success, #7ad8a9); }
-.liuli-diag-status.is-bad { color: var(--ll-danger, #ff8a80); }
+.liuli-diag-status.is-ok {
+  color: var(--ll-success, #7ad8a9);
+}
+.liuli-diag-status.is-bad {
+  color: var(--ll-danger, #ff8a80);
+}
 
 .liuli-diag-errors {
   display: flex;
@@ -204,7 +209,9 @@
   color: var(--ll-brand);
   cursor: pointer;
 }
-.liuli-diag-link:hover { text-decoration: underline; }
+.liuli-diag-link:hover {
+  text-decoration: underline;
+}
 
 .liuli-diag-errlist {
   display: none;
@@ -234,4 +241,46 @@
   color: var(--ll-on-glass-2);
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+/* #63：琉璃页只滚当前页正文，标签栏留在独立区域。
+ * QQ 自带的 q-scroll-view、外层 wrapper 和 setting-main 原本都能滚，
+ * sticky 标签会随不同祖先漂移，正文还会从上方透出；限定这一页为单滚动区。 */
+.setting-main .q-scroll-view:has(> .liuli-embedded) {
+  overflow: hidden !important;
+}
+.setting-main .q-scroll-view > .liuli-embedded {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  overflow: hidden;
+}
+.setting-main .liuli-embedded > .liuli-tabs,
+.setting-main .liuli-embedded > .liuli-panel__sub {
+  flex: 0 0 auto;
+}
+.setting-main .liuli-embedded > .liuli-tabs {
+  position: relative;
+  top: auto;
+}
+.setting-main .liuli-embedded > .liuli-tabpage:not([hidden]) {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 4px 32px 0;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scroll-padding-block: 12px 32px;
+}
+/* 窄设置窗口优先保留卡片正文宽度；六个页签继续自动换行。 */
+@media (max-width: 900px) {
+  .setting-main .q-scroll-view > .liuli-embedded {
+    margin-inline: 12px !important;
+    padding-inline: 12px !important;
+  }
 }

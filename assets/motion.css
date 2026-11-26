@@ -14,6 +14,13 @@ body {
   --ll-dur-fast: 140ms;
   --ll-dur: 220ms;
 }
+/* The cascade index belongs to the row itself. Inheriting it into every bubble
+ * descendant makes changing one row's delay restyle its entire message tree. */
+@property --ll-enter-i {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
 
 /* 弹层入场动画一律用 fill-mode: backwards，不用 both（2026-11-02）：
  * 带 both 的透明度动画播完后仍然「在生效」，Chromium 会把元素当成透明度效果节点，
@@ -115,7 +122,7 @@ body .chat-input-area > .chat-func-bar.liuli-expanded {
   transform-origin: bottom left;
 }
 body .chat-func-bar.liuli-expanded .icon-item {
-  animation: liuli-tool-in 260ms var(--ll-ease-spring) both;
+  animation: liuli-tool-in 260ms var(--ll-ease-spring) backwards;
 }
 body .chat-func-bar.liuli-expanded .chat-func-bar__left > :nth-child(1) .icon-item,
 body .chat-func-bar.liuli-expanded .chat-func-bar__left > .icon-item:nth-child(1) { animation-delay: 0ms; }
@@ -138,7 +145,7 @@ body .chat-func-bar.liuli-expanded .chat-func-bar__left > .icon-item:nth-child(n
 body .icon-item,
 body #liuli-emoji-btn,
 body #liuli-func-toggle,
-body .chat-input-area > .operation .send-btn-wrap,
+body:is([data-liuli-scope="main"], [data-hash^="#/chat"]) .chat-input-area > .operation .send-btn-wrap,
 body .window-control-area > *,
 body .tab-item,
 body .q-button,
@@ -158,16 +165,21 @@ body .liuli-seg__item:active {
   transform: scale(0.9) !important;
   transition-duration: 80ms !important;
 }
-body .chat-input-area > .operation .send-btn-wrap:active {
+body:is([data-liuli-scope="main"], [data-hash^="#/chat"]) .chat-input-area > .operation .send-btn-wrap:active {
   transform: scale(0.86) rotate(-12deg) !important;
   transition-duration: 80ms !important;
 }
 
 /* ── 4. 输入卡聚焦：品牌色光晕缓缓亮起 ── */
-body .aio .chat-input-area {
+body:is([data-liuli-scope="main"], [data-hash^="#/chat"]) .chat-input-area:not(#ll) {
+  box-shadow: none !important;
+  transition: none !important;
+}
+body:is([data-liuli-scope="main"], [data-hash^="#/chat"]) .chat-input-area::before {
+  box-shadow: var(--ll-card-shadow) !important;
   transition: box-shadow var(--ll-dur) var(--ll-ease) !important;
 }
-body .aio .chat-input-area:focus-within {
+body:is([data-liuli-scope="main"], [data-hash^="#/chat"]) .chat-input-area:focus-within::before {
   box-shadow: 0 0 0 1px rgba(var(--ll-brand-rgb), 0.28),
     0 0 18px rgba(var(--ll-brand-rgb), calc(var(--ll-glow-strength, 0.15) * 0.9 + 0.08)),
     var(--ll-shadow) !important;
@@ -190,12 +202,12 @@ body .nav-item {
   100% { transform: scale(1); }
 }
 body .tab-item-mask.is-active {
-  animation: liuli-tab-bounce 320ms var(--ll-ease-spring) both;
+  animation: liuli-tab-bounce 320ms var(--ll-ease-spring) backwards;
 }
 
 /* ── 7. 设置页琉璃面板入场 ── */
 body .liuli-embedded > * {
-  animation: liuli-pop-in 360ms var(--ll-ease) both;
+  animation: liuli-pop-in 360ms var(--ll-ease) backwards;
 }
 body .liuli-embedded > :nth-child(2) { animation-delay: 20ms; }
 body .liuli-embedded > :nth-child(3) { animation-delay: 40ms; }
@@ -204,9 +216,21 @@ body .liuli-embedded > :nth-child(5) { animation-delay: 80ms; }
 body .liuli-embedded > :nth-child(6) { animation-delay: 100ms; }
 body .liuli-embedded > :nth-child(n+7) { animation-delay: 120ms; }
 
-/* ── 8. 独立窗口（群公告/状态/资料卡）内容入场 ── */
-body:not([data-liuli-scope="main"]):not([data-liuli-scope="boot"]) #app > *:not(.app-border) {
-  animation: liuli-fade-in 240ms ease both;
+/* ── 8. 独立窗口（群公告/状态/资料卡）内容入场 ──
+ * ⚠️ 语音/视频通话窗口（#/av）必须排除（#49，2026-11-08 实测）：
+ * 通话窗口的成员画面和 QQ 的原生 <embed> 视频层一起合成，#app 的子元素只要带着
+ * 「fill: both 的透明度动画」，Chromium 就会把它当成透明度效果节点 / backdrop root，
+ * .video-content 整棵子树（头像、名字、边框）都不绘制，命中测试却还在 —— 和 #9 的
+ * isolation 是同一类问题。池化窗口先停在 #/blank（scope=boot），发起通话时才切到
+ * #/av（scope=aux），本规则正好在通话画面首帧挂上动画，所以每次必现。
+ * 这里改成 backwards（本文件第 18 行起就规定一律 backwards，不用 both），
+ * 并把 #/av 明确排除，通话窗口连入场动画都不要。 */
+body[data-liuli-scope]:is([data-liuli-scope="aux"], [data-liuli-scope="setting"]):not([data-liuli-av]):not([data-hash^="#/av"]) #app > *:not(.app-border) {
+  animation: liuli-fade-in 240ms ease backwards;
+}
+/* 双保险：hash 同步（400ms 轮询）晚于首次匹配时，宁可没有入场动画也不冒这个险 */
+body:is([data-hash^="#/av"], [data-liuli-av]) #app > *:not(.app-border) {
+  animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -215,4 +239,26 @@ body:not([data-liuli-scope="main"]):not([data-liuli-scope="boot"]) #app > *:not(
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+/* The side-card copy does not override the message controller's exit or entry. */
+body [data-liuli-pane-retained] {
+  visibility: hidden !important;
+}
+/* Older, already-open renderers still add a whole-chat clip during group exits.
+ * A clip-path backdrop root prevents the input's glass from sampling wallpaper.
+ * Keep this ancestor clear while the pane module handles only the message crop. */
+body .aio[data-liuli-side-motion] {
+  clip-path: none !important;
+}
+/* Hide a first-visit group pane before native routing fills it. Its paused
+ * translation is installed before removing this flag at message reveal. */
+body .aio[data-liuli-side-motion="enter"][data-liuli-side-wait] .group-box__container {
+  visibility: hidden !important;
+}
+/* Native editor layout stays at its destination width. Only its existing glass
+ * pseudo-element follows the same boundary as the pane and send controls. This
+ * keeps the wallpaper blur, round edge and shadow on the moving surface without
+ * clipping/scaling the editor or reflowing text on every animation frame. */
+body .aio .chat-input-area[data-liuli-input-motion]:not(#ll)::before {
+  transform-origin: left center !important;
 }
